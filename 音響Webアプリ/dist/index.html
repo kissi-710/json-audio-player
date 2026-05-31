@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Audio Player</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+  <div id="app">
+    <h1>Web Audio Player</h1>
+    <div class="controls">
+      <label for="data-select">データ選択:</label>
+      <select id="data-select" v-model="selectedFile">
+        <option v-for="file in files" :key="file" :value="file">{{ file }}</option>
+      </select>
+      <button @click="togglePlay" :class="{ 'playing': isPlaying }">
+        {{ isPlaying ? '停止' : '再生' }}
+      </button>
+    </div>
+    
+    <div class="status-board">
+      <p>ステータス: <strong>{{ isPlaying ? '再生中' : '停止中' }}</strong></p>
+      <p>現在のインデックス: <strong>{{ currentIndex >= 0 ? currentIndex : '-' }}</strong></p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
